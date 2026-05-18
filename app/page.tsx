@@ -60,7 +60,7 @@ const AccordionItem = ({ question, answer }: { question: string, answer: string 
 
 export default function SalesFunnel() {
   const [timeLeft, setTimeLeft] = useState(7200); // 2 hours in seconds
-  const [isMounted, setIsMounted] = useState(false);
+  // const [isMounted, setIsMounted] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -71,7 +71,7 @@ export default function SalesFunnel() {
   });
 
   useEffect(() => {
-    setIsMounted(true);
+    // setIsMounted(true);
     const timer = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
@@ -170,7 +170,8 @@ Please confirm my order and send payment details.`;
                 <div className="w-full bg-surface border border-[#333] rounded-lg p-4 flex justify-between items-center mb-6">
                   <span className="text-xs uppercase tracking-widest text-grey">Flash Promo Ends In</span>
                   <span className="text-3xl font-mono font-bold text-gold tracking-widest">
-                    {isMounted ? formatTime(timeLeft) : '02:00:00'}
+                    {/* {isMounted ? formatTime(timeLeft) : '02:00:00'} */}
+                    {formatTime(timeLeft)}
                   </span>
                 </div>
 
@@ -408,7 +409,8 @@ Please confirm my order and send payment details.`;
             <div className="bg-[#000] border border-[#333] rounded-lg p-5 flex flex-col items-center justify-center mb-6 max-w-sm mx-auto">
               <span className="text-[10px] uppercase tracking-[3px] text-grey mb-2">Promo Ends In</span>
               <div className="text-4xl font-mono font-bold text-gold tracking-widest">
-                {isMounted ? formatTime(timeLeft) : '02:00:00'}
+                {/* {isMounted ? formatTime(timeLeft) : '02:00:00'} */}
+                {formatTime(timeLeft)}
               </div>
             </div>
             <p className="text-xs text-grey uppercase tracking-wider">Once the timer ends, the price returns to ₦105,000.</p>
